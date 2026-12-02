@@ -10,100 +10,109 @@ st.set_page_config(
     layout="wide"
 )
 
-# --- ЛУКСОЗЕН CSS ДИЗАЙН (DARK LUXE THEME) ---
+# --- ЛУКСОЗЕН ДИЗАЙН С ПЕРФЕКТЕН ФОН И СТЪКЛЕН ЕФЕКТ ---
 st.markdown("""
     <style>
-        /* Основен фон и шрифтове */
+        /* Основен фон с луксозен градиент и фин мрежов патърн */
         .main {
-            background-color: #0d1117;
-            color: #e6edf3;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                linear-gradient(135deg, #0b0f19 0%, #111827 100%);
+            background-attachment: fixed;
+            color: #f3f4f6;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         
-        /* Странична лента (Sidebar) */
+        /* Странична лента (Sidebar) със стъклен ефект */
         section[data-testid="stSidebar"] {
-            background-color: #161b22;
-            border-right: 1px solid #30363d;
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
         }
         section[data-testid="stSidebar"] .stRadio label {
-            color: #c9d1d9 !important;
+            color: #d1d5db !important;
             font-weight: 500;
         }
 
-        /* Луксозни карти за метриките */
+        /* Карти за метриките (Glassmorphism стил) */
         div[data-testid="metric-container"] {
-            background: linear-gradient(135deg, #1f242d 0%, #161b22 100%);
-            border: 1px solid #30363d;
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-top: 3px solid #d4af37; /* Златен акцент */
-            padding: 18px 22px;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s ease;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
         }
         div[data-testid="metric-container"]:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             border-color: #d4af37;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
         }
         div[data-testid="metric-container"] label {
-            color: #8b949e !important;
+            color: #9ca3af !important;
             font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
         }
         div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-            color: #f0f6fc !important;
-            font-size: 2.2rem;
+            color: #ffffff !important;
+            font-size: 2.3rem;
             font-weight: 700;
         }
 
         /* Заглавия */
         h1, h2, h3 {
-            color: #f0f6fc;
+            color: #ffffff;
             font-family: 'Inter', sans-serif;
             font-weight: 700;
             letter-spacing: -0.5px;
         }
         h1 {
-            border-bottom: 2px solid #21262d;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.08);
             padding-bottom: 15px;
             margin-bottom: 25px;
         }
 
-        /* Бутони с луксозен завършек */
+        /* Луксозни златни бутони */
         .stButton>button {
             background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
-            color: #0d1117;
+            color: #0b0f19;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-weight: 700;
-            padding: 0.6rem 1.2rem;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+            padding: 0.6rem 1.4rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
             transition: all 0.3s ease;
         }
         .stButton>button:hover {
             background: linear-gradient(135deg, #e6be40, #c5a032);
             color: #000000;
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.45);
             transform: translateY(-2px);
         }
 
-        /* Полета за въвеждане */
+        /* Полета за въвеждане в стъклен стил */
         .stTextInput>div>div>input, .stSelectbox>div>div>div, .stTextArea>div>div>textarea {
-            background-color: #161b22 !important;
-            color: #f0f6fc !important;
-            border: 1px solid #30363d !important;
-            border-radius: 10px !important;
+            background: rgba(31, 41, 55, 0.5) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 12px !important;
+            backdrop-filter: blur(10px);
         }
         .stTextInput>div>div>input:focus, .stTextArea>div>div>textarea:focus {
             border-color: #d4af37 !important;
-            box-shadow: 0 0 0 1px #d4af37 !important;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
         }
 
         /* Таблици */
-        dataframe, div[data-testid="stDataFrame"] {
-            border-radius: 12px;
+        div[data-testid="stDataFrame"] {
+            border-radius: 14px;
             overflow: hidden;
-            border: 1px solid #30363d;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
     </style>
 """, unsafe_allow_html=True)
@@ -155,7 +164,6 @@ if menu == "📊 Табло":
     lessons_df = pd.read_sql_query("SELECT * FROM lessons", conn)
     grades_df = pd.read_sql_query("SELECT * FROM grades", conn)
     
-    # Луксозни метрики
     col1, col2, col3 = st.columns(3)
     col1.metric("👨‍🎓 Общо ученици", len(students_df))
     col2.metric("📚 Планирани уроци", len(lessons_df))
