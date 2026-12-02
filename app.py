@@ -5,60 +5,105 @@ from datetime import datetime
 
 # --- КОНФИГУРАЦИЯ НА СТРАНИЦАТА ---
 st.set_page_config(
-    page_title="Учителски Помощник PRO",
-    page_icon="🚀",
+    page_title="Luxe Teacher Assistant",
+    page_icon="✨",
     layout="wide"
 )
 
-# --- МОДЕРЕН CSS ДИЗАЙН ---
+# --- ЛУКСОЗЕН CSS ДИЗАЙН (DARK LUXE THEME) ---
 st.markdown("""
     <style>
-        /* Общ фон и шрифт */
+        /* Основен фон и шрифтове */
         .main {
-            background-color: #f8fafc;
+            background-color: #0d1117;
+            color: #e6edf3;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         
-        /* Стилове за метриките (картите горе) */
+        /* Странична лента (Sidebar) */
+        section[data-testid="stSidebar"] {
+            background-color: #161b22;
+            border-right: 1px solid #30363d;
+        }
+        section[data-testid="stSidebar"] .stRadio label {
+            color: #c9d1d9 !important;
+            font-weight: 500;
+        }
+
+        /* Луксозни карти за метриките */
         div[data-testid="metric-container"] {
-            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-            border: none;
-            padding: 15px 20px;
-            border-radius: 15px;
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            background: linear-gradient(135deg, #1f242d 0%, #161b22 100%);
+            border: 1px solid #30363d;
+            border-top: 3px solid #d4af37; /* Златен акцент */
+            padding: 18px 22px;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease;
+        }
+        div[data-testid="metric-container"]:hover {
+            transform: translateY(-3px);
+            border-color: #d4af37;
         }
         div[data-testid="metric-container"] label {
-            color: #e0e7ff !important;
-            font-weight: 600;
+            color: #8b949e !important;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-            color: white !important;
-            font-size: 2rem;
+            color: #f0f6fc !important;
+            font-size: 2.2rem;
             font-weight: 700;
         }
 
         /* Заглавия */
         h1, h2, h3 {
-            color: #1e293b;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f6fc;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        h1 {
+            border-bottom: 2px solid #21262d;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
         }
 
-        /* Бутони */
+        /* Бутони с луксозен завършек */
         .stButton>button {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0d1117;
+            border: none;
             border-radius: 10px;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
+            font-weight: 700;
+            padding: 0.6rem 1.2rem;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
             transition: all 0.3s ease;
         }
         .stButton>button:hover {
+            background: linear-gradient(135deg, #e6be40, #c5a032);
+            color: #000000;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
         }
 
-        /* Странична лента */
-        section[data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
+        /* Полета за въвеждане */
+        .stTextInput>div>div>input, .stSelectbox>div>div>div, .stTextArea>div>div>textarea {
+            background-color: #161b22 !important;
+            color: #f0f6fc !important;
+            border: 1px solid #30363d !important;
+            border-radius: 10px !important;
+        }
+        .stTextInput>div>div>input:focus, .stTextArea>div>div>textarea:focus {
+            border-color: #d4af37 !important;
+            box-shadow: 0 0 0 1px #d4af37 !important;
+        }
+
+        /* Таблици */
+        dataframe, div[data-testid="stDataFrame"] {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #30363d;
         }
     </style>
 """, unsafe_allow_html=True)
@@ -93,7 +138,8 @@ def init_db():
 init_db()
 
 # --- СТРАНИЧНО МЕНЮ ---
-st.sidebar.markdown("## 🚀 Учителски PRO")
+st.sidebar.markdown("## ✨ LUXE TEACHER")
+st.sidebar.caption("Премиум управление на учебния процес")
 st.sidebar.markdown("---")
 menu = st.sidebar.radio(
     "Навигация",
@@ -102,14 +148,14 @@ menu = st.sidebar.radio(
 
 # --- 1. ТАБЛО (DASHBOARD) ---
 if menu == "📊 Табло":
-    st.title("📊 Общ преглед и статистика")
-    st.markdown("Добре дошли във вашия интерактивен панел за управление на учебния процес.")
+    st.title("📊 Изпълнително табло")
+    st.markdown("Добре дошли във вашия персонален луксозен панел за управление.")
     
     students_df = pd.read_sql_query("SELECT * FROM students", conn)
     lessons_df = pd.read_sql_query("SELECT * FROM lessons", conn)
     grades_df = pd.read_sql_query("SELECT * FROM grades", conn)
     
-    # Красиви метрики
+    # Луксозни метрики
     col1, col2, col3 = st.columns(3)
     col1.metric("👨‍🎓 Общо ученици", len(students_df))
     col2.metric("📚 Планирани уроци", len(lessons_df))
@@ -129,7 +175,7 @@ if menu == "📊 Табло":
         ''', conn)
         st.dataframe(recent_grades, use_container_width=True, hide_index=True)
     else:
-        st.info("💡 Все още няма въведени оценки. Отидете на секция '📝 Оценки', за да започнете.")
+        st.info("💡 Все още няма въведени оценки в системата.")
 
 # --- 2. УЧЕНИЦИ ---
 elif menu == "👨‍🎓 Ученици":
@@ -137,22 +183,22 @@ elif menu == "👨‍🎓 Ученици":
     
     with st.container():
         with st.form("add_student_form", clear_on_submit=True):
-            st.subheader("➕ Добави нов ученик")
+            st.subheader("✨ Добавяне на нов ученик")
             col1, col2 = st.columns(2)
-            name = col1.text_input("Име и фамилия", placeholder="напр. Иван Петров")
-            student_class = col2.text_input("Клас", placeholder="напр. 8Б")
-            submitted = st.form_submit_button("Запиши ученика")
+            name = col1.text_input("Име и фамилия", placeholder="напр. Александър Иванов")
+            student_class = col2.text_input("Клас", placeholder="напр. 12А")
+            submitted = st.form_submit_button("Регистрирай ученик")
             
             if submitted:
                 if name and student_class:
                     c.execute("INSERT INTO students (name, student_class) VALUES (?, ?)", (name, student_class))
                     conn.commit()
-                    st.success(f"✨ Ученикът **{name}** от клас **{student_class}** беше добавен успешно!")
+                    st.success(f"✨ Успешно добавен ученик: **{name}** ({student_class})")
                 else:
-                    st.error("⚠️ Моля, попълнете всички полета.")
+                    st.error("⚠️ Моля, попълнете всички задължителни полета.")
                 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.subheader("📋 Списък с регистрирани ученици")
+    st.subheader("📋 Регистрирани ученици")
     students_df = pd.read_sql_query("SELECT id AS ID, name AS Име, student_class AS Клас FROM students", conn)
     if not students_df.empty:
         st.dataframe(students_df, use_container_width=True, hide_index=True)
@@ -161,32 +207,32 @@ elif menu == "👨‍🎓 Ученици":
 
 # --- 3. ОЦЕНКИ ---
 elif menu == "📝 Оценки":
-    st.title("📝 Вписване и преглед на оценки")
+    st.title("📝 Академични оценки")
     
     students = c.execute("SELECT id, name, student_class FROM students").fetchall()
     
     if not students:
-        st.warning("⚠️ Първо трябва да добавите ученици в секция '👨‍🎓 Ученици'.")
+        st.warning("⚠️ Моля, първо добавете ученици в секция '👨‍🎓 Ученици'.")
     else:
         with st.form("add_grade_form", clear_on_submit=True):
-            st.subheader("🎯 Постави оценка")
+            st.subheader("🎯 Поставяне на оценка")
             student_dict = {f"{s[1]} ({s[2]})": s[0] for s in students}
             selected_student = st.selectbox("Избери ученик", list(student_dict.keys()))
             
             col1, col2, col3 = st.columns(3)
-            subject = col1.text_input("Предмет", value="Математика")
+            subject = col1.text_input("Предмет", value="Информатика")
             grade = col2.selectbox("Оценка", [2.00, 3.00, 3.50, 4.00, 4.50, 5.00, 5.50, 6.00], index=7)
-            grade_date = col3.date_input("Дата", datetime.today())
+            grade_date = col3.date_input("Дата на оценяване", datetime.today())
             
             if st.form_submit_button("Запиши оценката"):
                 student_id = student_dict[selected_student]
                 c.execute("INSERT INTO grades (student_id, subject, grade, grade_date) VALUES (?, ?, ?, ?)",
                           (student_id, subject, grade, str(grade_date)))
                 conn.commit()
-                st.success(f"🎉 Успешно записихте оценка **{grade}** по **{subject}**!")
+                st.success(f"🏆 Успешно записана оценка **{grade}** по **{subject}**!")
                 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.subheader("📜 Журнал с оценки")
+    st.subheader("📜 Пълен дневник с оценки")
     all_grades = pd.read_sql_query('''
         SELECT s.name AS Ученик, s.student_class AS Клас, g.subject AS Предмет, 
                g.grade AS Оценка, g.grade_date AS Дата
@@ -197,21 +243,21 @@ elif menu == "📝 Оценки":
     if not all_grades.empty:
         st.dataframe(all_grades, use_container_width=True, hide_index=True)
     else:
-        st.info("Няма налични записи в дневника с оценки.")
+        st.info("Няма налични записи в дневника.")
 
 # --- 4. УРОЦИ ---
 elif menu == "📚 Уроци":
     st.title("📚 Планиране на уроци")
     
     with st.form("add_lesson_form", clear_on_submit=True):
-        st.subheader("📖 Добави нов урок")
+        st.subheader("📖 Създаване на нов урок")
         col1, col2, col3 = st.columns(3)
-        title = col1.text_input("Тема на урока", placeholder="напр. Квадратни уравнения")
-        subject = col2.text_input("Предмет", placeholder="напр. Алгебра")
+        title = col1.text_input("Тема на урока", placeholder="напр. Изкуствен интелект в образованието")
+        subject = col2.text_input("Предмет", placeholder="напр. ИТ")
         lesson_date = col3.date_input("Дата на провеждане", datetime.today())
-        notes = st.text_area("План на урока / Бележки / Домашна работа")
+        notes = st.text_area("План на урока / Структура / Задачи")
         
-        if st.form_submit_button("Запази урока в програмата"):
+        if st.form_submit_button("Съхрани урока"):
             if title and subject:
                 c.execute("INSERT INTO lessons (title, subject, lesson_date, notes) VALUES (?, ?, ?, ?)",
                           (title, subject, str(lesson_date), notes))
@@ -227,15 +273,15 @@ elif menu == "📚 Уроци":
     if lessons:
         for lesson in lessons:
             with st.expander(f"🗓️ {lesson[2]} | **{lesson[1]}**: {lesson[0]}"):
-                st.write(f"**Бележки / План:**")
-                st.write(lesson[3] if lesson[3] else "Няма добавени допълнителни бележки.")
+                st.write(f"**План / Бележки:**")
+                st.write(lesson[3] if lesson[3] else "Няма въведени бележки за този урок.")
     else:
         st.info("Все още няма планирани уроци.")
 
 # --- 5. AI АСИСТЕНТ ---
 elif menu == "🤖 AI Асистент":
-    st.title("🤖 Интелигентен педагогически съветник")
-    st.caption("Изберете бърз въпрос или попитайте каквото ви е нужно за вашите часове.")
+    st.title("🤖 Ексклузивен AI Съветник")
+    st.caption("Изберете бърз експертен въпрос или потърсете стратегия за вашите занятия.")
     
     if "messages" not in st.session_state:
         st.session_state.messages = []
@@ -244,18 +290,18 @@ elif menu == "🤖 AI Асистент":
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    st.markdown("💡 **Бързи предложения за запитване:**")
+    st.markdown("✨ **Експертни категории:**")
     col_q1, col_q2, col_q3 = st.columns(3)
     
     preset_prompt = None
-    if col_q1.button("📝 Съвети за контролно"):
+    if col_q1.button("📝 Стратегия за контролно"):
         preset_prompt = "Как да подготвя учениците за успешно контролно?"
-    if col_q2.button("🎯 Идеи за интерактивен урок"):
+    if col_q2.button("🎯 Интерактивни похвати"):
         preset_prompt = "Дай ми идеи за раздвижване и интерактивност в клас."
-    if col_q3.button("⚖️ Справяне с дисциплината"):
+    if col_q3.button("⚖️ Управление на класа"):
         preset_prompt = "Как да се справя с ученици, които пречат по време на час?"
 
-    prompt = st.chat_input("Напишете вашия въпрос тук...")
+    prompt = st.chat_input("Напишете въпрос към вашия асистент...")
     
     if preset_prompt:
         prompt = preset_prompt
@@ -267,28 +313,24 @@ elif menu == "🤖 AI Асистент":
 
         p_lower = prompt.lower()
         if "контролно" in p_lower or "изпит" in p_lower:
-            response_text = """### 📝 Стратегия за подготовка за контролно:
-1. **Пробен тест (Mock Test):** Направете симулация на изпита в рамките на 15 минути предходния час.
-2. **Ясни очаквания:** Публикувайте списък с основните понятия, които ще се изискват.
-3. **Обратна връзка:** Фокусирайте се върху типичните грешки от минали години."""
+            response_text = """### 📝 Експертна стратегия за контролно:
+1. **Пробен тест (Mock Test):** Проведете симулация 15 минути преди същинския изпит.
+2. **Прозрачни критерии:** Обявете предварително тежестта на всяка задача.
+3. **Анализ на грешките:** Отделете време за преглед на типичните пропуски."""
         elif "урок" in p_lower or "интерактивн" in p_lower or "активност" in p_lower:
-            response_text = """### 🎯 Интерактивни методи за класната стая:
-1. **Метод 'Мислете-Споделете':** Дайте минута самостоятелно време за размисъл, преди да изисквате отговори.
-2. **Работа по малки групи:** Възложете на групите да решат мини-казус и да представят решението си за 2 минути.
-3. **Бързи анкети:** Използвайте вдигане на ръце или цветни картони за бърза проверка на разбирането."""
+            response_text = """### 🎯 Интерактивни методи за модерна класна стая:
+1. **Метод 'Мислете-Споделете':** Дайте време за самостоятелен размисъл преди дискусията.
+2. **Екипна работа:** Разделете класа на мини-екипи с ролеви задачи.
+3. **Бързи проверки:** Използвайте анкети или бързи писмени отговори за обратна връзка."""
         elif "дисциплина" in p_lower or "пречат" in p_lower or "шум" in p_lower:
-            response_text = """### ⚖️ Подходи за управление на класа:
-1. **Превантивни правила:** Създайте правилата съвместно с учениците още в началото на срока.
-2. **Тихо изчакване:** Понякога спирането на говоренето и спокойният визуален контакт с нарушителя действат най-бързо.
-3. **Позитивно подсилване:** Отбелязвайте публично тихите и ангажирани ученици."""
+            response_text = """### ⚖️ Професионално управление на поведението:
+1. **Превантивни правила:** Съгласувайте ги съвместно с учениците.
+2. **Тихо изчакване:** Спокойният визуален контакт с нарушителя действа моментално.
+3. **Позитивно подсилване:** Наблегнете на похвалата към фокусираните ученици."""
         else:
-            response_text = f"""Благодаря за въпроса: *"{prompt}"*
+            response_text = f"""Благодаря за запитването: *"{prompt}"*
 
-Като вашият асистент ви съветвам да заложите на структуриран подход, открита комуникация с учениците и редовно проследяване на напредъка им чрез вградената ни система за оценки."""
-
-        with st.chat_message("assistant"):
-            st.markdown(response_text)
-            st.session_state.messages.append({"role": "assistant", "content": response_text})
+Като ваш личен експерт ви съветвам да заложите на елегантна структура на преподаване, ясни изисквания и постоянен стимул за развитие на учениците."""
 
         with st.chat_message("assistant"):
             st.markdown(response_text)
